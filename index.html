@@ -1,0 +1,1949 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#3E2C1C" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Mera Safar" />
+  <title>Mera Safar — Studio Lite</title>
+  <style>
+    /* ==================== STUDIO LITE DESIGN SYSTEM ==================== */
+    :root {
+      --bg-outer: #EAE2D3;
+      --bg-cream: #F9F5EB;
+      --bg-card: #FFFFFF;
+      --bg-input: #FAF7F0;
+      --bg-pill: #EFE7D8;
+      --border: #E6DEC8;
+      --brown-dark: #3E2C1C;
+      --brown-btn: #2F2116;
+      --brown-mid: #563E28;
+      --gold: #B8860B;
+      --gold-bright: #D4A017;
+      --gold-soft: #F5EBD6;
+      --gold-border: #DFC68E;
+      --text-main: #2A1E14;
+      --text-muted: #6E5D4F;
+      --sage: #2E6F40;
+      --sage-soft: #E9F5EC;
+      --sage-border: #B7DEC2;
+      --danger: #B43838;
+      --danger-soft: #FDEFEF;
+      --danger-border: #F0C4C4;
+      --radius-xl: 20px;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 10px;
+      --radius-pill: 999px;
+      --shadow-sm: 0 2px 8px rgba(62, 44, 28, 0.06);
+      --shadow-md: 0 10px 28px rgba(62, 44, 28, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      min-height: 100%;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-outer);
+      color: var(--text-main);
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+
+    button, input, textarea, select {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    /* ==================== APP SHELL ==================== */
+    .app-shell {
+      width: 100%;
+      max-width: 520px;
+      min-height: 100vh;
+      margin: 0 auto;
+      background-color: var(--bg-cream);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      box-shadow: var(--shadow-md);
+    }
+
+    /* ==================== TOP STICKY CHROME ==================== */
+    .top-chrome {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background-color: var(--bg-cream);
+      padding: 12px 14px 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-bar {
+      background: linear-gradient(135deg, var(--brown-dark), var(--brown-mid));
+      color: #FFFDF8;
+      border-radius: var(--radius-xl);
+      padding: 13px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #E8BD5A, var(--gold));
+      color: var(--brown-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.5);
+    }
+
+    .brand-info {
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: #F9E3B4;
+      letter-spacing: -0.2px;
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: #E7D9C6;
+      line-height: 1.3;
+      margin-top: 2px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .header-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 7px 11px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(249, 227, 180, 0.45);
+      color: #FFFDF8;
+      font-size: 11.5px;
+      font-weight: 700;
+      min-height: 40px;
+      white-space: nowrap;
+    }
+
+    .header-pill-btn:active {
+      transform: scale(0.96);
+    }
+
+    .net-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      font-size: 10.5px;
+      font-weight: 700;
+      margin-top: 4px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #F9E3B4;
+      width: fit-content;
+    }
+
+    .net-pill.offline {
+      background: rgba(212, 160, 23, 0.28);
+      border-color: rgba(249, 227, 180, 0.65);
+      color: #FFFDF8;
+    }
+
+    .install-banner {
+      margin-top: 8px;
+      background: linear-gradient(135deg, var(--gold-soft), #FFFDF8);
+      border: 1px solid var(--gold-border);
+      border-radius: var(--radius-md);
+      padding: 9px 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Secondary 3 Utility Pills Row */
+    .utility-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      margin-top: 9px;
+    }
+
+    .utility-pill {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-pill);
+      padding: 8px 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--brown-dark);
+      min-height: 42px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .utility-pill:active {
+      transform: scale(0.97);
+      border-color: var(--gold);
+    }
+
+    /* 4 Step Horizontal Pill Bar */
+    .steps-bar {
+      display: flex;
+      gap: 7px;
+      margin-top: 9px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+
+    .steps-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .step-pill {
+      flex: 0 0 auto;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-pill);
+      padding: 8px 13px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      min-height: 42px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+
+    .step-pill.active {
+      background-color: var(--gold-soft);
+      border-color: var(--gold);
+      color: var(--brown-dark);
+      box-shadow: 0 2px 6px rgba(184, 134, 11, 0.22);
+    }
+
+    /* ==================== MAIN SCROLLABLE AREA ==================== */
+    .main-content {
+      flex: 1;
+      padding: 14px 14px 96px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .step-view {
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+      animation: fadeIn 0.16s ease-out;
+    }
+
+    .step-view.active {
+      display: flex;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==================== CARDS, CALLOUTS & BADGES ==================== */
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 15px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--brown-dark);
+      line-height: 1.35;
+    }
+
+    .card-desc {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+      line-height: 1.45;
+    }
+
+    .callout-gold {
+      background-color: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      border-left: 4px solid var(--gold);
+      border-radius: var(--radius-md);
+      padding: 12px 13px;
+    }
+
+    .callout-sage {
+      background-color: var(--sage-soft);
+      border: 1px solid var(--sage-border);
+      border-left: 4px solid var(--sage);
+      border-radius: var(--radius-md);
+      padding: 12px 13px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 11px;
+      font-weight: 700;
+      background-color: var(--bg-pill);
+      color: var(--brown-dark);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .badge-gold {
+      background-color: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      color: var(--brown-dark);
+    }
+
+    .badge-sage {
+      background-color: var(--sage-soft);
+      border: 1px solid var(--sage-border);
+      color: var(--sage);
+    }
+
+    /* ==================== FORMS & BUTTONS ==================== */
+    .label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--brown-dark);
+      margin-bottom: 5px;
+    }
+
+    .input, .textarea {
+      width: 100%;
+      background-color: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 13.5px;
+      color: var(--text-main);
+      min-height: 44px;
+      outline: none;
+    }
+
+    .input:focus, .textarea:focus {
+      border-color: var(--gold);
+      background-color: #FFFFFF;
+    }
+
+    .textarea {
+      min-height: 70px;
+      resize: vertical;
+    }
+
+    .input-row {
+      display: flex;
+      gap: 8px;
+      align-items: stretch;
+    }
+
+    .input-row .input {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 700;
+      min-height: 44px;
+      text-align: center;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      color: #FFFFFF;
+      box-shadow: 0 2px 8px rgba(184, 134, 11, 0.28);
+    }
+
+    .btn-dark {
+      background-color: var(--brown-dark);
+      color: #FFFFFF;
+    }
+
+    .btn-soft {
+      background-color: var(--bg-pill);
+      border: 1px solid var(--border);
+      color: var(--brown-dark);
+    }
+
+    .btn-sage {
+      background-color: var(--sage);
+      color: #FFFFFF;
+    }
+
+    .btn-sage-soft {
+      background-color: var(--sage-soft);
+      border: 1px solid var(--sage-border);
+      color: var(--sage);
+    }
+
+    .btn-danger-soft {
+      background-color: var(--danger-soft);
+      border: 1px solid var(--danger-border);
+      color: var(--danger);
+    }
+
+    .btn-danger-solid {
+      background-color: var(--danger);
+      color: #FFFFFF;
+    }
+
+    .btn-full {
+      width: 100%;
+    }
+
+    .btn-sm {
+      padding: 7px 11px;
+      font-size: 12px;
+      border-radius: var(--radius-pill);
+      min-height: 38px;
+    }
+
+    .btn-link {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gold);
+      padding: 6px;
+      min-height: 36px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .btn-del {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-sm);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .btn-del:active, .btn-del:hover {
+      background-color: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    /* ==================== GRIDS & CHIPS ==================== */
+    .stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .chip {
+      padding: 7px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 12px;
+      font-weight: 700;
+      background-color: var(--bg-input);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      min-height: 40px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      text-align: left;
+    }
+
+    .chip.active {
+      background-color: var(--gold-soft);
+      border-color: var(--gold);
+      color: var(--brown-dark);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 9px;
+      background-color: var(--bg-pill);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+      margin: 6px 0;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--gold), var(--gold-bright));
+      border-radius: var(--radius-pill);
+      transition: width 0.25s ease;
+    }
+
+    .progress-fill.sage {
+      background: var(--sage);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 14px 12px;
+      background-color: var(--bg-input);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-md);
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* ==================== LIST ROWS ==================== */
+    .item-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 11px;
+      background-color: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      min-height: 50px;
+    }
+
+    .item-row.done {
+      background-color: var(--sage-soft);
+      border-color: var(--sage-border);
+    }
+
+    .item-tap {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      flex: 1;
+      min-width: 0;
+      text-align: left;
+    }
+
+    .chk-box {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      border: 2px solid var(--border);
+      background-color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--brown-dark);
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .chk-box.round {
+      border-radius: 50%;
+    }
+
+    .done .chk-box {
+      background-color: var(--sage);
+      border-color: var(--sage);
+      color: #FFFFFF;
+    }
+
+    .item-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--brown-dark);
+      word-break: break-word;
+    }
+
+    .done .item-title.strike {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .item-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* ==================== TIMERS & PHRASE CARDS ==================== */
+    .timer-display {
+      background-color: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .timer-digits {
+      font-size: 36px;
+      font-weight: 800;
+      color: var(--brown-dark);
+      letter-spacing: 2px;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
+    }
+
+    .phrase-card {
+      background-color: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .phrase-card-text {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--brown-dark);
+      line-height: 1.48;
+    }
+
+    .phrase-card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 6px;
+      border-top: 1px dashed var(--border);
+    }
+
+    /* ==================== HABIT 7-DAY DOTS ==================== */
+    .habit-card {
+      background-color: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .habit-card.done-today {
+      background-color: var(--sage-soft);
+      border-color: var(--sage-border);
+    }
+
+    .week-dots {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .week-day-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      min-height: 42px;
+    }
+
+    .dot-circle {
+      width: 27px;
+      height: 27px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border);
+      background-color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--text-muted);
+    }
+
+    .dot-circle.today {
+      border-color: var(--gold);
+      border-width: 2px;
+    }
+
+    .dot-circle.checked {
+      background-color: var(--sage);
+      border-color: var(--sage);
+      color: #FFFFFF;
+    }
+
+    .dot-lbl {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    /* ==================== SAVED LOG CARDS ==================== */
+    .entry-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .entry-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .entry-time {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .entry-ans {
+      background-color: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      font-size: 13px;
+      margin-top: 5px;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    /* ==================== STICKY BOTTOM NAVIGATION ==================== */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 520px;
+      z-index: 25;
+      background-color: rgba(249, 245, 235, 0.96);
+      border-top: 1px solid var(--border);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      backdrop-filter: blur(6px);
+    }
+
+    .nav-btn {
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      font-size: 13px;
+      font-weight: 700;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-back {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--brown-dark);
+    }
+
+    .nav-next {
+      background-color: var(--brown-dark);
+      color: #FFFFFF;
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .step-counter {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    /* ==================== MODALS ==================== */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background-color: rgba(42, 30, 20, 0.58);
+      align-items: flex-end;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    @media (min-width: 540px) {
+      .modal-backdrop {
+        align-items: center;
+      }
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 492px;
+      max-height: 86vh;
+      overflow-y: auto;
+      background-color: var(--bg-cream);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 16px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.25);
+      animation: fadeIn 0.16s ease-out;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-close {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--brown-dark);
+      font-size: 15px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ==================== 4-DIGIT PIN LOCK OVERLAY ==================== */
+    .pin-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: linear-gradient(160deg, var(--brown-dark), #22160D);
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .pin-overlay.open {
+      display: flex;
+    }
+
+    .pin-card {
+      width: 100%;
+      max-width: 340px;
+      background-color: var(--bg-cream);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 24px 20px;
+      text-align: center;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.35);
+    }
+
+    .pin-icon {
+      width: 54px;
+      height: 54px;
+      margin: 0 auto 10px;
+      border-radius: 16px;
+      background-color: var(--brown-dark);
+      color: var(--gold-bright);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 25px;
+    }
+
+    .pin-dots {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin: 16px 0 6px;
+    }
+
+    .pin-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      background-color: #FFFFFF;
+    }
+
+    .pin-dot.filled {
+      background-color: var(--gold);
+      border-color: var(--gold);
+      transform: scale(1.15);
+    }
+
+    .pin-dots.shake {
+      animation: shakeX 0.34s ease;
+    }
+
+    @keyframes shakeX {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+
+    .pin-err {
+      min-height: 20px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--danger);
+      margin-bottom: 10px;
+    }
+
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      max-width: 246px;
+      margin: 0 auto;
+    }
+
+    .key-btn {
+      height: 50px;
+      border-radius: 14px;
+      background-color: #FFFFFF;
+      border: 1px solid var(--border);
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--brown-dark);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .key-btn:active {
+      background-color: var(--gold-soft);
+      border-color: var(--gold);
+      transform: scale(0.95);
+    }
+
+    .key-btn.fn {
+      background-color: var(--bg-pill);
+      font-size: 13px;
+    }
+
+    /* ==================== TOAST ==================== */
+    .toast {
+      position: fixed;
+      bottom: 76px;
+      left: 50%;
+      transform: translateX(-50%) translateY(14px);
+      z-index: 120;
+      background-color: var(--brown-btn);
+      color: #FFFDF8;
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      font-size: 12.5px;
+      font-weight: 700;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      max-width: 90%;
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .hidden { display: none !important; }
+    .mt-8 { margin-top: 8px; }
+    .mt-12 { margin-top: 12px; }
+    .mb-8 { margin-bottom: 8px; }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== 4-DIGIT PIN LOCK OVERLAY ==================== -->
+  <div id="pin-overlay" class="pin-overlay" role="dialog" aria-modal="true" aria-label="App PIN Lock">
+    <div class="pin-card">
+      <div class="pin-icon">🔒</div>
+      <h2 class="card-title">Mera Safar — Studio Lite</h2>
+      <p class="card-desc">Apna 4-digit PIN code darj karein</p>
+
+      <div id="pin-dots" class="pin-dots">
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+      </div>
+      <div id="pin-err" class="pin-err"></div>
+
+      <div class="keypad">
+        <button type="button" class="key-btn" data-action="pin-key" data-id="1">1</button>
+        <button type="button" class="key-btn" data-action="pin-key" data-id="2">2</button>
+        <button type="button" class="key-btn" data-action="pin-key" data-id="3">3</button>
+        <button type="button" class="key-btn" data-action="pin-key" data-id="4">4</button>
+        <button type="button" class="key-btn" data-action="pin-key" data-id="5">5</button>
+        <button type="button" class="key-btn" data-action="pin-key" data-id="6">6</button>
+        <button type="button" class="key-btn" data-action="pin-key" data-id="7">7</button>
+        <button type="button" class="key-btn" data-action="pin-key" data-id="8">8</button>
+        <button type="button" class="key-btn" data-action="pin-key" data-id="9">9</button>
+        <button type="button" class="key-btn fn" data-action="pin-clear">Clear</button>
+        <button type="button" class="key-btn" data-action="pin-key" data-id="0">0</button>
+        <button type="button" class="key-btn fn" data-action="pin-back">⌫</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN APP SHELL ==================== -->
+  <div class="app-shell">
+
+    <!-- Top Sticky Chrome -->
+    <div class="top-chrome">
+      <header class="header-bar">
+        <div class="brand-left">
+          <div class="brand-icon" aria-hidden="true">🧭</div>
+          <div class="brand-info">
+            <h1 class="brand-title">Mera Safar — Studio Lite</h1>
+            <p class="brand-sub">Aajizi, Niyat aur Zehni Sukoon ka Offline Saathi</p>
+            <div id="net-status-pill" class="net-pill">🟢 Online (Checking Cache...)</div>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button type="button" id="btn-header-lock" class="header-pill-btn hidden" data-action="lock-now">🔒 Lock</button>
+          <button type="button" class="header-pill-btn" data-action="new-day-reset">+ Naya Din</button>
+        </div>
+      </header>
+
+      <!-- Dismissible PWA Install Prompt Banner -->
+      <div id="install-banner" class="install-banner hidden">
+        <div style="min-width:0; flex:1;">
+          <strong style="font-size:12px; color:var(--brown-dark); display:block;">📲 App Ki Tarah Install Karein</strong>
+          <span style="font-size:11px; color:var(--text-muted);">Home Screen par lagayein aur bina internet chalayein</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:5px; flex-shrink:0;">
+          <button type="button" class="btn btn-gold btn-sm" data-action="pwa-install">Install</button>
+          <button type="button" class="btn-del" style="width:32px; height:32px;" data-action="pwa-banner-dismiss" aria-label="Dismiss">✕</button>
+        </div>
+      </div>
+
+      <!-- Secondary Top Utility Bar -->
+      <div class="utility-row">
+        <button type="button" class="utility-pill" data-action="open-modal" data-id="modal-settings">⚙️ Settings &amp; Lock</button>
+        <button type="button" class="utility-pill" data-action="open-modal" data-id="modal-guide">📖 Guide</button>
+        <button type="button" class="utility-pill" data-action="open-modal" data-id="modal-notes">📝 Quick Notes</button>
+      </div>
+
+      <!-- 4-Step Pill Navigation Bar -->
+      <nav class="steps-bar" id="steps-bar" aria-label="App Steps">
+        <button type="button" class="step-pill active" data-action="go-step" data-id="0">STEP 1: 🎯 Niyat &amp; Aaj</button>
+        <button type="button" class="step-pill" data-action="go-step" data-id="1">STEP 2: 🌿 Narmi &amp; Nafs</button>
+        <button type="button" class="step-pill" data-action="go-step" data-id="2">STEP 3: 🛡️ 7-Day Plan</button>
+        <button type="button" class="step-pill" data-action="go-step" data-id="3">STEP 4: 🪞 3-Min Muhasba</button>
+      </nav>
+    </div>
+
+    <!-- Main Scrollable Content -->
+    <main class="main-content">
+
+      <!-- ==================== STEP 1: NIYAT & AAJ ==================== -->
+      <section id="view-0" class="step-view active">
+        <!-- 1. Niyat Durust Rakhne Ka 3-Step Formula -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">🎯 Niyat Durust Rakhne Ka 3-Step Formula</h2>
+              <p class="card-desc">Salahiyat ko apni milkiyat nahi, Allah ki ata aur zimmedari samjhein</p>
+            </div>
+            <span class="badge badge-gold">Formula</span>
+          </div>
+
+          <div class="stack">
+            <div>
+              <span class="label">Step A — Niyat chunein:</span>
+              <div id="niyat-chips" class="chips-wrap"></div>
+            </div>
+
+            <div>
+              <label class="label" for="input-niyat-goal">Step B — Aaj ka 1 chhota maqsad:</label>
+              <input type="text" id="input-niyat-goal" class="input" maxlength="110" placeholder="Maslan: 15 minute parhai, ya ghar ka ek kaam..." />
+            </div>
+
+            <button type="button" class="btn btn-gold btn-full" data-action="niyat-save">Aaj Ki Niyat Pakki Karein</button>
+          </div>
+
+          <div id="niyat-banner" class="callout-sage mt-12 hidden">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <span class="badge badge-sage">🌟 Pakki Niyat</span>
+              <button type="button" class="btn-link" data-action="niyat-clear">Tabdeel karein</button>
+            </div>
+            <p id="niyat-banner-summary" style="font-size:13px; font-weight:800; color:var(--brown-dark); margin-top:5px;"></p>
+            <p style="font-size:12.5px; color:var(--text-main); margin-top:6px;">
+              Niyat durust ho gayi! Yeh salahiyat aur kaam Allah ki ata aur aap ki zimmedari hai — natija Allah par chhor dein, bas chhota sa qadam uthayein.
+            </p>
+          </div>
+        </div>
+
+        <!-- 2. Susti aur Aalas Todne Ka Toolkit -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">⚡ Susti aur Aalas Todne Ka Toolkit</h2>
+              <p class="card-desc">Perfectionism ke dabao ke baghair sirf 1 chhota qadam uthayein</p>
+            </div>
+          </div>
+
+          <button type="button" class="btn btn-dark btn-full" data-action="susti-pick">⚡ Susti Ho Rahi Hai? (1 Chota Qadam)</button>
+
+          <div id="susti-box" class="callout-sage mt-12 hidden">
+            <span class="badge badge-sage">Abhi Sirf Yeh Karein:</span>
+            <p id="susti-text" style="font-size:14px; font-weight:800; color:var(--brown-dark); margin:6px 0 10px;"></p>
+            <button type="button" class="btn btn-sage btn-sm" data-action="susti-done">Ho Gaya ✓</button>
+          </div>
+
+          <div style="margin-top:14px; padding-top:12px; border-top:1px solid var(--border);">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title" style="font-size:14px;">⏱️ Sirf 2-Minute Shuruat Timer</h3>
+                <p class="card-desc">Poora kaam khatam karne ka dabao nahi — bas 2 minute shuru karein (bina saans roke)</p>
+              </div>
+              <span id="susti-timer-badge" class="badge">Ready</span>
+            </div>
+
+            <div class="timer-display">
+              <div id="susti-clock" class="timer-digits">02:00</div>
+            </div>
+
+            <div class="grid-3">
+              <button type="button" class="btn btn-gold" data-action="susti-t-start">▶️ Start</button>
+              <button type="button" class="btn btn-soft" data-action="susti-t-pause">⏸️ Pause</button>
+              <button type="button" class="btn btn-soft" data-action="susti-t-reset">🔄 Reset</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Aaj Ke Chhote Kaam -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">📋 Aaj Ke Chhote Kaam</h2>
+              <p class="card-desc">Asaan aur mumkin kaam likhein</p>
+            </div>
+            <span id="tasks-badge" class="badge">0/0 Done</span>
+          </div>
+
+          <div class="progress-track">
+            <div id="tasks-progress" class="progress-fill sage"></div>
+          </div>
+
+          <form id="form-task" class="input-row mt-8">
+            <input type="text" id="input-task" class="input" maxlength="90" placeholder="Chhota sa kaam likhein..." />
+            <button type="submit" class="btn btn-gold">+ Add</button>
+          </form>
+
+          <div id="tasks-list" class="stack mt-12"></div>
+        </div>
+
+        <!-- 4. 7-Day Good Habit Tracker -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">🌱 7-Day Good Habit Tracker</h2>
+              <p class="card-desc">Rozana ki chhoti aadatein jo aajizi aur amal ko mazboot karti hain</p>
+            </div>
+          </div>
+
+          <form id="form-habit" class="input-row">
+            <input type="text" id="input-habit" class="input" maxlength="70" placeholder="Nayi achhi aadat shamil karein..." />
+            <button type="submit" class="btn btn-gold">+ Add</button>
+          </form>
+
+          <div id="habits-list" class="stack mt-12"></div>
+        </div>
+      </section>
+
+      <!-- ==================== STEP 2: NARMI & NAFS ==================== -->
+      <section id="view-1" class="step-view">
+        <!-- 1. Self-Compassion & Tawadu (Aajizi) Jumle -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">🌿 Self-Compassion &amp; Tawadu (Aajizi) Jumle</h2>
+              <p class="card-desc">Imposter Syndrome aur perfectionism ka naram ilaj</p>
+            </div>
+          </div>
+
+          <div class="callout-gold mb-8">
+            <p style="font-size:12px; color:var(--text-main);">
+              <strong>Nafsiati Nukta:</strong> Zabardasti ke <em>"Main sab se behtareen hun"</em> jaise jumle andarooni dabao aur poshida kibr badhate hain. Is ke bajaye <strong>Self-Compassion (khud se narmi)</strong> aur <strong>Tawadu</strong> ke yeh jumle dohraein:
+            </p>
+          </div>
+
+          <div id="phrases-list" class="stack"></div>
+
+          <form id="form-phrase" class="input-row mt-12">
+            <input type="text" id="input-phrase" class="input" maxlength="160" placeholder="+ Apna naram jumla shamil karein..." />
+            <button type="submit" class="btn btn-soft">Add</button>
+          </form>
+        </div>
+
+        <!-- 2. Bina Saans Roke Fori Sukoon -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">🛡️ Bina Saans Roke Fori Sukoon</h2>
+              <p class="card-desc">Zero breath-holding — sirf waqfa, hawaas ki grounding aur jism ka aaram</p>
+            </div>
+            <span id="urge-timer-badge" class="badge">Ready</span>
+          </div>
+
+          <div class="callout-sage mb-8">
+            <strong style="font-size:12.5px; color:var(--brown-dark); display:block;">🛡️ 2-Minute Talab Rokne Ka Waqfa</strong>
+            <p style="font-size:12px; color:var(--text-main); margin-top:2px;">
+              Jab talab ya ghabrahat ho, saans rokne ki zaroorat nahi — bas 2 minute ka waqfa chalayein aur yeh karein:
+            </p>
+          </div>
+
+          <div class="timer-display">
+            <div id="urge-clock" class="timer-digits">02:00</div>
+            <div style="margin-top:8px; background:#FFFFFF; border:1px solid var(--border); border-radius:10px; padding:8px 10px;">
+              <span style="font-size:11px; font-weight:700; color:var(--gold); display:block;">Abhi Yeh Halka Kaam Karein:</span>
+              <strong id="urge-tip" style="font-size:13px; color:var(--brown-dark);">Thanda pani piyen aur jagah badal lein</strong>
+            </div>
+          </div>
+
+          <div class="grid-3 mb-8">
+            <button type="button" class="btn btn-gold" data-action="urge-t-start">▶️ Start</button>
+            <button type="button" class="btn btn-soft" data-action="urge-t-pause">⏸️ Pause</button>
+            <button type="button" class="btn btn-soft" data-action="urge-t-reset">🔄 Reset</button>
+          </div>
+
+          <!-- 5-4-3-2-1 Grounding Check -->
+          <div style="margin-top:14px; padding-top:12px; border-top:1px solid var(--border);">
+            <div class="card-header">
+              <h3 class="card-title" style="font-size:14px;">👁️ 5-4-3-2-1 Grounding Check</h3>
+              <button type="button" class="btn-link" data-action="grounding-reset">Reset</button>
+            </div>
+            <div id="grounding-list" class="stack"></div>
+          </div>
+
+          <!-- Jism Ka Tanao Kam Karein -->
+          <div style="margin-top:14px; padding-top:12px; border-top:1px solid var(--border);">
+            <span class="label">💆 Jism Ka Tanao Kam Karein (One-Tap Relief):</span>
+            <div id="relax-list" class="stack"></div>
+          </div>
+        </div>
+
+        <!-- 3. Nafs Par Qabu & Buri Aadat Se Nijat Tracker -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">💪 Nafs Par Qabu &amp; Buri Aadat Se Nijat Tracker</h2>
+              <p class="card-desc">Bina sharmindagi ke sabr aur istiqamat ka safar</p>
+            </div>
+          </div>
+
+          <label class="label" for="input-bad-habit">Jis aadat par qabu pana hai:</label>
+          <div class="input-row mb-8">
+            <input type="text" id="input-bad-habit" class="input" maxlength="80" />
+            <button type="button" class="btn btn-soft" data-action="bh-save">Save</button>
+          </div>
+
+          <div class="chips-wrap mb-8">
+            <span class="badge badge-sage">🛡️ Bachao ke Din: <strong id="bh-clean">0</strong></span>
+            <span class="badge badge-gold">🏆 Best Record: <strong id="bh-best">0</strong></span>
+            <span class="badge">💪 Talab Par Qabu: <strong id="bh-wins">0</strong></span>
+          </div>
+
+          <!-- Milestone Progress Bar (7, 21, 30, 90 days) -->
+          <div style="background:var(--bg-input); border:1px solid var(--border); border-radius:10px; padding:10px; margin-bottom:10px;">
+            <div style="display:flex; justify-content:space-between; font-size:11.5px; font-weight:700; color:var(--brown-dark);">
+              <span id="bh-milestone-lbl">Agla Hadaf: 7 Din</span>
+              <span id="bh-milestone-pct">0%</span>
+            </div>
+            <div class="progress-track">
+              <div id="bh-milestone-bar" class="progress-fill sage"></div>
+            </div>
+            <div style="display:flex; justify-content:space-between; font-size:10.5px; color:var(--text-muted);">
+              <span>7d</span>
+              <span>21d</span>
+              <span>30d</span>
+              <span>90d</span>
+            </div>
+          </div>
+
+          <div class="grid-2 mb-8">
+            <button type="button" id="btn-bh-clean" class="btn btn-sage-soft" data-action="bh-clean-inc">🛡️ Aaj Bachao Raha (+1)</button>
+            <button type="button" class="btn btn-gold" data-action="bh-win-inc">💪 Talab Par Qabu Paya (+1)</button>
+          </div>
+
+          <button type="button" class="btn btn-soft btn-full" data-action="bh-slip-toggle">🌱 Bina Sharmindagi Nayi Shuruat</button>
+
+          <div id="bh-slip-box" class="hidden mt-8" style="background:var(--bg-input); border:1px solid var(--border); border-radius:12px; padding:11px;">
+            <p style="font-size:12px; font-weight:700; color:var(--brown-dark); margin-bottom:8px;">
+              Khud ko zaleel na karein — sirf wajah pehchanein taake agli baar bacha ja sake (Best Record aur Talab Wins mehfooz rahenge):
+            </p>
+            <div class="chips-wrap">
+              <button type="button" class="btn btn-sm btn-soft" data-action="bh-slip-pick" data-id="Boredom">Boredom</button>
+              <button type="button" class="btn btn-sm btn-soft" data-action="bh-slip-pick" data-id="Thakan">Thakan</button>
+              <button type="button" class="btn btn-sm btn-soft" data-action="bh-slip-pick" data-id="Zehni Dabao">Zehni Dabao</button>
+              <button type="button" class="btn btn-sm btn-soft" data-action="bh-slip-pick" data-id="Tanhai">Tanhai</button>
+              <button type="button" class="btn btn-sm btn-soft" data-action="bh-slip-pick" data-id="Social Media">Social Media</button>
+            </div>
+            <button type="button" class="btn-link mt-8" data-action="bh-slip-toggle">Band karein</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== STEP 3: 7-DAY PLAN (IMPOSTER & KIBR CURE) ==================== -->
+      <section id="view-2" class="step-view">
+        <!-- 1. Ilaj Ke 3 Sutoon Card -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">🏛️ Imposter Syndrome &amp; Kibr Ke Ilaj Ke 3 Sutoon</h2>
+              <p class="card-desc">Dil ke takht se "Main" ko hata kar sukoon pane ke buniyadi usool</p>
+            </div>
+          </div>
+          <div class="chips-wrap">
+            <span class="badge badge-gold">1. Ilm (Zimmedari, Milkiyat nahi)</span>
+            <span class="badge badge-sage">2. Amal (Khidmat se Ana Narm)</span>
+            <span class="badge">3. Sohbat (Sachay Sathi)</span>
+          </div>
+        </div>
+
+        <!-- 2. Kibr Ki 7 Jarein (Imam Ghazali Self-Check) -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">🔍 Kibr Ki 7 Jarein (Imam Ghazaliؒ Self-Check)</h2>
+              <p class="card-desc">Kisi bhi jar par tap kar ke apna sawal aur hal dekhein</p>
+            </div>
+          </div>
+
+          <div id="kibr-roots-pills" class="chips-wrap mb-8"></div>
+
+          <div id="kibr-root-detail" class="callout-gold mt-8">
+            <strong id="kibr-root-title" style="font-size:13.5px; color:var(--brown-dark); display:block;"></strong>
+            <p id="kibr-root-q" style="font-size:12.5px; font-weight:700; color:var(--text-main); margin-top:5px;"></p>
+            <p id="kibr-root-antidote" style="font-size:12.5px; color:var(--sage); font-weight:700; margin-top:5px;"></p>
+          </div>
+        </div>
+
+        <!-- 3. 7-Day Amali Plan Checklist -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">📅 7-Day Amali Plan Checklist</h2>
+              <p class="card-desc">Aajizi aur khud-etamadi ke liye roz ek chhota amali qadam</p>
+            </div>
+            <span id="plan7-badge" class="badge badge-sage">0/7 Din Mukammal</span>
+          </div>
+
+          <div class="progress-track">
+            <div id="plan7-bar" class="progress-fill sage"></div>
+          </div>
+
+          <div id="plan7-list" class="stack mt-12"></div>
+        </div>
+      </section>
+
+      <!-- ==================== STEP 4: 3-MIN MUHASBA & SAWALAT ==================== -->
+      <section id="view-3" class="step-view">
+        <!-- 1. Rozana 3-Minute Ka Muhasba -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">🪞 Rozana 3-Minute Ka Muhasba</h2>
+              <p class="card-desc">Raat ko sone se pehle sirf 3 minute apne dil ka jaiza lein</p>
+            </div>
+            <button type="button" class="btn btn-sm btn-soft" data-action="muhasba-t-toggle" id="btn-muhasba-timer">⏳ 03:00 Timer</button>
+          </div>
+
+          <form id="form-muhasba" class="stack">
+            <div>
+              <label class="label" for="m-q1">1. Aaj maine kis ko khud se chhota samjha?</label>
+              <input type="text" id="m-q1" class="input" maxlength="160" placeholder="Sachai se likhein ya 'Alhamdulillah kisi ko nahi'..." />
+            </div>
+            <div>
+              <label class="label" for="m-q2">2. Aaj kab maine haq ya sach baat qubool karne se inkar kiya?</label>
+              <input type="text" id="m-q2" class="input" maxlength="160" placeholder="Kisi ki durust baat maan'ne mein jhijhak..." />
+            </div>
+            <div>
+              <label class="label" for="m-q3">3. Aaj maine kis baat par doosron se apna muwazna (comparison) kiya?</label>
+              <input type="text" id="m-q3" class="input" maxlength="160" placeholder="Social media, kamyabi, shakl ya maal ka muwazna..." />
+            </div>
+            <div>
+              <label class="label" for="m-q4">4. Aaj kitni baar maine apni zaat ko markaz banaya (bartari ya khud par tanqeed ke liye)?</label>
+              <input type="text" id="m-q4" class="input" maxlength="160" placeholder="Apne aap ko Allah ki zimmedari ke bajaye markaz banana..." />
+            </div>
+            <button type="submit" class="btn btn-gold btn-full">Muhasba Mehfooz Karein</button>
+          </form>
+        </div>
+
+        <!-- Saved Muhasba History -->
+        <div class="stack">
+          <h3 class="card-title" style="padding:0 4px;">📖 Pichle Muhasbe (<span id="muhasba-count">0</span>)</h3>
+          <div id="muhasba-list" class="stack"></div>
+        </div>
+
+        <!-- 2. Mukhtalif Qisam Ke Sawalat -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">💭 Mukhtalif Qisam Ke Sawalat</h2>
+              <p class="card-desc">Category chunein, naya sawal poochein aur apna jawab mehfooz karein</p>
+            </div>
+          </div>
+
+          <div id="q-cats" class="chips-wrap mb-8"></div>
+
+          <button type="button" class="btn btn-gold btn-full mt-8" data-action="q-next">🎲 Naya Sawal Poochein</button>
+
+          <div class="callout-gold mt-12">
+            <span id="q-cat-badge" class="badge badge-gold mb-8">Self-Compassion</span>
+            <p id="q-text" style="font-size:14px; font-weight:800; color:var(--brown-dark); line-height:1.5;"></p>
+          </div>
+
+          <form id="form-qa" class="stack mt-12">
+            <label class="label" for="input-qa-ans">Apna Jawab Likhein:</label>
+            <textarea id="input-qa-ans" class="textarea" placeholder="Dil ki sachi aur pur-sukoon baat likhein..."></textarea>
+            <button type="submit" class="btn btn-dark btn-full">Jawab Mehfooz Karein</button>
+          </form>
+        </div>
+
+        <!-- Saved Q&A History -->
+        <div class="stack">
+          <h3 class="card-title" style="padding:0 4px;">📚 Mehfooz Jawabat (<span id="qa-count">0</span>)</h3>
+          <div id="qa-list" class="stack"></div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Sticky Bottom Navigation Bar -->
+    <footer class="bottom-nav">
+      <button type="button" id="btn-prev" class="nav-btn nav-back" data-action="step-prev">⬅️ Back</button>
+      <span id="step-indicator" class="step-counter">STEP 1 of 4</span>
+      <button type="button" id="btn-next" class="nav-btn nav-next" data-action="step-next">Next ➡️</button>
+    </footer>
+  </div>
+
+  <!-- ==================== MODAL 1: QUICK NOTES ==================== -->
+  <div id="modal-notes" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Quick Notes">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="card-title">📝 Quick Notes</h3>
+        <button type="button" class="modal-close" data-action="close-modals" aria-label="Close">✕</button>
+      </div>
+
+      <form id="form-note" class="stack mb-8">
+        <input type="text" id="input-note-title" class="input" maxlength="65" placeholder="Title (optional)..." />
+        <textarea id="input-note-body" class="textarea" placeholder="Koi bhi zaroori baat ya yaad-dahani likhein..."></textarea>
+        <button type="submit" class="btn btn-gold btn-full">+ Note Mehfooz Karein</button>
+      </form>
+
+      <input type="text" id="input-note-search" class="input mb-8" placeholder="🔍 Notes mein search karein..." />
+      <div id="notes-list" class="stack"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 2: GUIDE ==================== -->
+  <div id="modal-guide" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Guide">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="card-title">📖 Guide &amp; Offline Help</h3>
+        <button type="button" class="modal-close" data-action="close-modals" aria-label="Close">✕</button>
+      </div>
+
+      <div class="stack">
+        <div class="card">
+          <h4 class="card-title">1. 🌱 Kahan Se Shuru Karein?</h4>
+          <p class="card-desc" style="color:var(--text-main); margin-top:4px;">
+            Sab kuch aik sath karne ki zaroorat nahi. Roz sirf <strong>Step 1</strong> mein apni 1 niyat pakki karein, aur raat ko sone se pehle <strong>Step 4</strong> mein 3 minute ka muhasba likh lein.
+          </p>
+        </div>
+
+        <div class="card">
+          <h4 class="card-title">2. 🌿 Imposter Syndrome &amp; Aajizi</h4>
+          <p class="card-desc" style="color:var(--text-main); margin-top:4px;">
+            Jab dil kahe <em>"Main qabil nahi hun"</em> ya <em>"Mujhe sab se behtar dikhna hai"</em>, to samajh jayein ke dil ke markaz mein <strong>"Main"</strong> aa gaya hai. Apni salahiyat ko Allah ki ata aur zimmedari samjhein.
+          </p>
+        </div>
+
+        <div class="card">
+          <h4 class="card-title">3. 📱 Vercel Par Deploy &amp; 100% Offline PWA</h4>
+          <p class="card-desc" style="color:var(--text-main); margin-top:4px;">
+            • Is single file ko <code>index.html</code> ke naam se Vercel par deploy karein.<br />
+            • <strong>Pehli baar</strong> internet on kar ke Chrome mein apna Vercel link kholein aur oopar wale <strong>Install</strong> button (ya Chrome Menu ⋮ → <em>Install app / Add to Home screen</em>) par click karein.<br />
+            • Is ke baad internet band hone par bhi Home Screen ke icon se app 100% offline khulegi aur saara data aap ke phone mein mehfooz rahega.
+          </p>
+        </div>
+
+        <button type="button" class="btn btn-dark btn-full" data-action="close-modals">Samajh Gaya ✓</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 3: SETTINGS & 4-DIGIT PIN LOCK ==================== -->
+  <div id="modal-settings" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Settings & Lock">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="card-title">⚙️ Settings &amp; 4-Digit PIN Lock</h3>
+        <button type="button" class="modal-close" data-action="close-modals" aria-label="Close">✕</button>
+      </div>
+
+      <div class="stack">
+        <div class="callout-gold">
+          <p style="font-size:12px;"><strong>🔒 100% Private &amp; Offline:</strong> Aap ka saara data sirf aap ke apne device par mehfooz hai.</p>
+        </div>
+
+        <!-- PWA Offline & Home Screen Install Card -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h4 class="card-title">📲 Offline App &amp; Home Screen Install</h4>
+              <p class="card-desc" id="pwa-cache-desc">Offline storage status check ho raha hai...</p>
+            </div>
+            <span id="pwa-cache-badge" class="badge badge-gold">PWA</span>
+          </div>
+
+          <div class="stack">
+            <button type="button" id="btn-settings-install" class="btn btn-gold btn-full" data-action="pwa-install">📲 Home Screen Par Install Karein</button>
+            <div class="grid-2">
+              <button type="button" class="btn btn-soft" data-action="pwa-recache">🔄 Refresh Offline Cache</button>
+              <button type="button" class="btn btn-soft" data-action="pwa-download-sw">⬇️ Download sw.js</button>
+            </div>
+            <p id="pwa-manual-hint" style="font-size:11.5px; color:var(--text-muted); line-height:1.45;">
+              Agar Install button prompt na khole to Chrome ke oopar <strong>3 dots (⋮)</strong> daba kar <strong>"Install app"</strong> ya <strong>"Add to Home screen"</strong> chunein.
+            </p>
+          </div>
+        </div>
+
+        <!-- 4-Digit PIN Setup -->
+        <div class="card">
+          <div class="card-header">
+            <h4 class="card-title">🔐 4-Digit PIN Lock</h4>
+            <span id="pin-badge" class="badge">Off</span>
+          </div>
+
+          <form id="form-pin" class="stack">
+            <label id="pin-form-lbl" class="label" for="input-pin">4-digit PIN code set karein (sirf numbers):</label>
+            <input type="password" id="input-pin" class="input" inputmode="numeric" maxlength="4" placeholder="1234" style="text-align:center; letter-spacing:8px; font-size:18px; font-weight:800;" />
+            <button type="submit" id="btn-pin-submit" class="btn btn-gold btn-full">PIN Lock Enable Karein</button>
+          </form>
+
+          <div id="pin-active-actions" class="grid-2 mt-8 hidden">
+            <button type="button" class="btn btn-dark" data-action="lock-now">🔒 Lock Now</button>
+            <button type="button" class="btn btn-danger-soft" data-action="pin-remove">Remove PIN</button>
+          </div>
+        </div>
+
+        <!-- Backup Export / Import / Reset All Data -->
+        <div class="card">
+          <h4 class="card-title mb-8">💾 Backup &amp; Reset</h4>
+          <div class="stack">
+            <button type="button" class="btn btn-soft btn-full" data-action="export-json">⬇️ Export JSON Backup</button>
+            <button type="button" class="btn btn-soft btn-full" data-action="import-trigger">⬆️ Import JSON Backup</button>
+            <input type="file" id="input-import-file" accept=".json,application/json" class="hidden" />
+            <button type="button" class="btn btn-danger-soft btn-full" data-action="clear-ask">🗑️ Reset All Data</button>
+          </div>
+
+          <div id="clear-confirm-box" class="hidden mt-8" style="background:var(--danger-soft); border:1px solid var(--danger-border); border-radius:12px; padding:12px;">
+            <p style="font-size:12px; font-weight:700; color:var(--danger); margin-bottom:10px;">
+              Kya aap waqai saara data (niyat, aadatein, 7-day plan, muhasbe aur notes) hamesha ke liye reset karna chahte hain?
+            </p>
+            <div class="grid-2">
+              <button type="button" class="btn btn-danger-solid" data-action="clear-confirm">Haan, Reset Karein</button>
+              <button type="button" class="btn btn-soft" data-action="clear-cancel">Cancel</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Message -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- ==================== 100% SELF-CONTAINED JAVASCRIPT ==================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ==================== 0. SELF-CONTAINED PWA ENGINE (MANIFEST, CACHE API & SW) ==================== */
+      var PWA_CACHE_NAME = 'mera-safar-v1';
+      var deferredInstallPrompt = null;
+      var isAppCached = false;
+
+      var SW_SOURCE_CODE = [
+        "const CACHE_NAME = 'mera-safar-v1';",
+        "const ASSETS = ['./', './index.html'];",
+        "self.addEventListener('install', (event) => {",
+        "  self.skipWaiting();",
+        "  event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS).catch(() => {})));",
+        "});",
+        "self.addEventListener('activate', (event) => {",
+        "  event.waitUntil(",
+        "    caches.keys().then((keys) => Promise.all(",
+        "      keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))",
+        "    )).then(() => self.clients.claim())",
+        "  );",
+        "});",
+        "self.addEventListener('fetch', (event) => {",
+        "  if (event.request.method !== 'GET') return;",
+        "  event.respondWith(",
+        "    caches.match(event.request, { ignoreSearch: true }).then((cached) => {",
+        "      const networkFetch = fetch(event.request).then((res) => {",
+        "        if (res && res.status === 200) {",
+        "          const clone = res.clone();",
+        "          caches.open(CACHE_NAME).then((c) => c.put(event.request, clone)).catch(() => {});",
+        "        }",
+        "        return res;",
+        "      }).catch(() => cached);",
+        "      return cached || networkFetch;",
+        "    })",
+        "  );",
+        "});"
+      ].join('\n');
+
+      function buildAppIconUri(size) {
+        var svg =
+          '<svg xmlns="http://www.w3.org/2000/svg" width="' + size + '" height="' + size + '" viewBox="0 0 512 512">' +
+            '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">' +
+              '<stop offset="0%" stop-color="#3E2C1C"/><stop offset="100%" stop-color="#563E28"/>' +
+            '</linearGradient></defs>' +
+            '<rect width="512" height="512" rx="112" fill="url(#g)"/>' +
+            '<circle cx="256" cy="256" r="154" fill="none" stroke="#D4A017" stroke-width="18"/>' +
+            '<polygon points="256,122 296,256 256,390 216,256" fill="#F9E3B4"/>' +
+            '<polygon points="256,122 296,256 256,256" fill="#D4A017"/>' +
+            '<circle cx="256" cy="256" r="22" fill="#3E2C1C" stroke="#D4A017" stroke-width="8"/>' +
+          '</svg>';
+        return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+      }
+
+      function injectDynamicManifest() {
+        try {
+          var icon192 = buildAppIconUri(192);
+          var icon512 = buildAppIconUri(512);
+          var manifestObj = {
+            name: 'Mera Safar — Studio Lite',
+            short_name: 'Mera Safar',
+            description: 'Aajizi, Niyat aur Zehni Sukoon ka Offline Saathi',
+            start_url: './',
+            scope: './',
+            display: 'standalone',
+            orientation: 'portrait',
+            background_color: '#F9F5EB',
+            theme_color: '#3E2C1C',
+            icons: [
+              { src: icon192, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' },
+              { src: icon512, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
+            ]
+          };
+          var blob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+          var manifestUrl = URL.createObjectURL(blob);
+          var link = document.createElement('link');
+          link.rel = 'manifest';
+          link.href = manifestUrl;
+          document.head.appendChild(link);
+
+          var appleIcon = document.createElement('link');
+          appleIcon.rel = 'apple-touch-icon';
+          appleIcon.href = icon192;
+          document.head.appendChild(appleIcon);
+        } catch (e) {}
+      }
+
+      function updateNetworkAndCacheUI() {
+        var online = typeof navigator !== 'undefined' ? navigator.onLine : true;
+        var pill = document.getElementById('net-status-pill');
+        var badge = document.getElementById('pwa-cache-badge');
+        var desc = document.getElementById('pwa-cache-desc');
+
+        if (pill) {
+          if (!online) {
+            pill.className = 'net-pill offline';
+            pill.textContent = '📴 Offline Mode Ready';
+          } else if (isAppCached) {
+            pill.className = 'net-pill';
+            pill.textContent = '🟢 Online (Cached)';
+          } else {
+            pill.className = 'net-pill';
+            pill.textContent = '🟢 Online';
+          }
+        }
+
+        if (badge && desc) {
+          if (isAppCached) {
+            badge.textContent = 'Cached ✓';
+            badge.className = 'badge badge-sage';
+            desc.textContent = 'App offline istemal ke liye browser cache mein mehfooz hai.';
+          } else {
+            badge.textContent = online ? 'Online' : 'Offline';
+            badge.className = 'badge badge-gold';
+            desc.textContent = 'Vercel (HTTPS) par kholne par app khud-ba-khud offline cache ho jati hai.';
+          }
+        }
+      }
+
+      function cacheCurrentAppShell(notifyUser) {
+        if (!('caches' in window)) {
+          updateNetworkAndCacheUI();
+          return;
+        }
+        try {
+          var docHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+          var htmlResp = new Response(docHtml, {
+            status: 200,
+            headers: { 'Content-Type': 'text/html; charset=utf-8' }
+          });
+          caches.open(PWA_CACHE_NAME).then(function (cache) {
+            var ops = [
+              cache.put('./', htmlResp.clone()),
+              cache.put('./index.html', htmlResp.clone())
+            ];
+            if (window.location && /^https?:/.test(window.location.protocol)) {
+              ops.push(cache.put(window.location.href, htmlResp.clone()));
+            }
+            return Promise.all(ops);
+          }).then(function () {
+            isAppCached = true;
+            updateNetworkAndCacheUI();
+            if (notifyUser) showToast('Offline cache update ho gaya ✓');
+          }).catch(function () {
+            updateNetworkAndCacheUI();
+          });
+        } catch (e) {
+          updateNetworkAndCacheUI();
+        }
+      }
+
+      function registerOfflineServiceWorker() {
+        var proto = window.location && window.location.protocol;
+        var isSecureOrigin = (proto === 'https:' || window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
+        if (!isSecureOrigin || !('serviceWorker' in navigator)) return;
+
+        // Try external ./sw.js if user uploaded it, otherwise register self-contained Blob SW
+        navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(function () {
+          try {
+            var swBlob = new Blob([SW_SOURCE_CODE], { type: 'application/javascript' });
+            var swUrl = URL.createObjectURL(swBlob);
+            navigator.serviceWorker.register(swUrl).catch(function () {});
+          } catch (e) {}
+        });
+      }
+
+      function downloadSwFile() {
+        try {
+          var blob = new Blob([SW_SOURCE_CODE], { type: 'application/javascript' });
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement('a');
+          a.href = url;
+          a.download = 'sw.js';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+          showToast('sw.js download ho gayi (optional file) ⬇️');
+        } catch (e) {
+          showToast('sw.js download nahi ho saki');
+        }
+      }
+
+      function triggerPwaInstall() {
+        if (deferredInstallPrompt) {
+          try {
+            deferredInstallPrompt.prompt();
+            deferredInstallPrompt.userChoice.then(function (choice) {
+              if (choice && choice.outcome === 'accepted') {
+                showToast('MashaAllah! App Home Screen par install ho rahi hai 📲');
+                var banner = document.getElementById('install-banner');
+                if (banner) banner.classList.add('hidden');
+              }
+              deferredInstallPrompt = null;
+            }).catch(function () {});
+          } catch (e) {}
+        } else {
+          openModal('modal-settings');
+          showToast('Chrome Menu (⋮) → "Install app / Add to Home screen" dabayein');
+        }
+      }
+
+      /* ==================== 1. SAFE STORAGE WRAPPER ==================== */
+      var STORAGE_KEY = 'mera_safar_studio_v3';
+/* ... existing code ... -->
+            case 'clear-confirm':
+              stopSustiTimer();
+              stopUrgeTimer();
+              stopMuhasbaTimer();
+              SafeStore.remove(STORAGE_KEY);
+              state = createDefaultState();
+              groundingState = [false, false, false, false, false];
+              relaxState = { r1: false, r2: false, r3: false };
+              sustiSecs = 120;
+              urgeSecs = 120;
+              muhasbaSecs = 180;
+              saveState();
+              renderAll();
+              closeAllModals();
+              showToast('Saara data reset kar diya gaya');
+              break;
+
+            /* --- PWA Install & Cache Actions --- */
+            case 'pwa-install':
+              triggerPwaInstall();
+              break;
+
+            case 'pwa-banner-dismiss': {
+              var ib = document.getElementById('install-banner');
+              if (ib) ib.classList.add('hidden');
+              break;
+            }
+
+            case 'pwa-recache':
+              cacheCurrentAppShell(true);
+              break;
+
+            case 'pwa-download-sw':
+              downloadSwFile();
+              break;
+          }
+        });
+
+        /* Form Submissions */
+/* ... existing code ... -->
+        renderAll();
+        if (state.pin) lockApp();
+
+        // Initialize Self-Contained PWA Engine
+        injectDynamicManifest();
+        registerOfflineServiceWorker();
+        updateNetworkAndCacheUI();
+
+        window.addEventListener('online', updateNetworkAndCacheUI);
+        window.addEventListener('offline', updateNetworkAndCacheUI);
+
+        window.addEventListener('beforeinstallprompt', function (e) {
+          e.preventDefault();
+          deferredInstallPrompt = e;
+          var banner = document.getElementById('install-banner');
+          if (banner) banner.classList.remove('hidden');
+        });
+
+        window.addEventListener('appinstalled', function () {
+          deferredInstallPrompt = null;
+          var banner = document.getElementById('install-banner');
+          if (banner) banner.classList.add('hidden');
+          showToast('App Home Screen par install ho gayi ✅');
+        });
+
+        if (document.readyState === 'complete') {
+          cacheCurrentAppShell(false);
+        } else {
+          window.addEventListener('load', function () {
+            cacheCurrentAppShell(false);
+          });
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>
